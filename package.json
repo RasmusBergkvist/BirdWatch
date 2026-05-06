@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "jsdoc": "^4.0.5",
+    "leaflet": "^1.9.4",
     "sass": "^1.99.0"
   }
 }
