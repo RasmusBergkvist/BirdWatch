@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+    rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>birdwatch</title>
 </head>
@@ -12,12 +17,30 @@
 
   <div class="container">
     <header>
+      <h1>BirdWatch</h1>
     </header>
 
     <main>
+      <section class="page-section">
+        <h2>Hitta fågelställe</h2>
+        <div class="search-wrapper">
+          <label for="search">Sök ort för att hitta fågeltorn i närheten</label>
+          <input type="text" id="search" name="search" placeholder="Sök ort">
+          <button id="search-btn" class="search-btn">Sök</button>
+</div>
+          <div id="map" class="map"></div>
+        
+
+
+      </section>
       <div id="birdlist"></div>
     </main>
+
+
     <footer>
+      <p><strong>Av: </strong>Rasmus Bergkvist, 2026</p>
+      <p><strong>Kurs: </strong><a href="https://www.miun.se/utbildning/kursplaner-och-utbildningsplaner/DT211G/"
+          target="_blank" rel="noopener noreferrer">DT211G Frontend-baserad webbutveckling</a></p>
     </footer>
   </div>
 

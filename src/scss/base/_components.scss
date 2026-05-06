@@ -1,0 +1,21 @@
+@use './variables';
+
+@mixin button {
+    background-color: variables.$primary-color;
+    color: variables.$text-light;
+    font-size: variables.$text-size;
+    font-weight: strong;
+    padding: 10px 16px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #0f5235;
+    }
+    
+}
+
+.search-btn {
+    @include button;
+}

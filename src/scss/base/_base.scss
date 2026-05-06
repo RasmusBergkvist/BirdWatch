@@ -1,0 +1,38 @@
+@use './variables';
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: variables.$font-stack;
+}
+
+.container {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+main {
+    flex: 1;
+    background-color: variables.$bg-color;
+}
+
+h1 {
+    color: variables.$text-light;
+}
+
+p, input {
+    font-size: variables.$text-size;
+}
+
+footer, a{
+    color: variables.$text-light;
+    text-decoration: none;
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
