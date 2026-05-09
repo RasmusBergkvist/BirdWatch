@@ -2,6 +2,7 @@
 
 let map;
 let marker;
+let viewPoints;
 const errorMessage = document.getElementById("error-message");
 
 /**
@@ -24,21 +25,24 @@ function initMap() {
         detectRetina: true,
         attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
+
+    //Skapar markörer som visas på kartan vid lyckat sökresultat.
+    viewPoints = L.layerGroup().addTo(map);
 }
 
 /**
  * Hämtar koordinater från Nominatim vid sökning.
  * 
  * @param {string} place - Innehåller stad eller ort som söks efter.
- * @returns {Promise <{lat: string, lon: string, name: string}> } - Returnerar ett objekt koordinater och namn från sökning.
+ * @returns {Promise <{lat: number, lon: number, name: string}> } - Returnerar ett objekt koordinater och namn från sökning.
  */
 async function getCoordinates(place) {
-    errorMessage.innerHTML ="";
-  
+    errorMessage.innerHTML = "";
+
     try {
         //Validerar input
-        if(!place) {
-            throw new Error("Du måste söka efter en stad eller ort.")
+        if (!place) {
+            throw new Error("Du måste söka efter en plats.")
         }
 
         //Hämtar data från Nominatim
@@ -50,7 +54,7 @@ async function getCoordinates(place) {
         const data = await response.json();
 
         //Kontroll om sökningen gav träff.
-        if(!data || data.length === 0) {
+        if (!data || data.length === 0) {
             throw new Error("Platsen hittades inte. Kontrollera stavningen eller sök på en närliggande annan ort.")
         }
 
@@ -63,21 +67,79 @@ async function getCoordinates(place) {
         const name = location.display_name;
 
         //Flytta kartan till nya koordinater
-        map.setView([lat, lon], 13);
+        map.setView([lat, lon], 12);
 
-        return {lat, lon, name};
+        //Anropar funktionen getViewPoint
+        await getViewPoints(lat, lon);
+
+        return { lat, lon, name };
 
         //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.
     } catch (error) {
-        if(errorMessage) {
-        errorMessage.innerHTML = error.message;
+        if (errorMessage) {
+            errorMessage.innerHTML = error.message;
         }
         console.error("Felmeddelande: ", error);
 
+        return;
     }
 }
 
 
+async function getViewPoints(lat, lon) {
 
-export { initMap, getCoordinates };
+    //Hämtar fågeltorn 10 km omrking koordinaterna.
+    try {
+        //Rensar tidigare markörer
+        viewPoints.clearLayers();
+
+
+        const query = `[out:json][timeout:15];(
+  nwr["leisure"="nature_reserve"](around:10000,${lat},${lon});
+  nwr["leisure"="bird_hide"](around:10000,${lat},${lon});
+  nwr["man_made"="observation_tower"](around:10000,${lat},${lon});
+              );
+            out center;`;
+
+        const response = await fetch(`https://overpass-api.de/api/interpreter?data=${query}`);
+
+        if (!response.ok) {
+            throw new Error("Kunde inte hämta data om fågelställe just nu. Försök igen senare.")
+        }
+        const data = await response.json();
+        console.log(data);
+
+        //Kontroll om sökningen gav träff.
+        if (!data.elements || data.elements.length === 0) {
+            throw new Error("Inga fågelställen hittades på orten");
+            return;
+        }
+
+        //Hämtar datan som ligger i arrayen i elements. 
+        data.elements.forEach(element => {
+            //Koordinater för kartpunkt vid träff. Om punkt saknas centreras punkten till områdets mittpunkt.
+            const pointLat = element.lat || element.center.lat;
+            const pointLon = element.lon || element.center.lon;
+            const pointName = element.tags.name || element.tags.description || "Utkiksplats"; // Prioritera name först med fallback ill Utkiksplats.
+
+
+            //S
+            if (pointLat && pointLon) {
+                L.marker([pointLat, pointLon])
+                    .addTo(viewPoints)
+                    .bindPopup(`<strong>${pointName}</strong>`)
+
+            }
+
+        });
+
+
+
+    } catch (error) {
+        console.error(error);
+        return;
+    }
+}
+
+export { initMap, getCoordinates, getViewPoints };
 

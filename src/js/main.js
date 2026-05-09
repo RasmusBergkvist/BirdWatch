@@ -1,7 +1,7 @@
 import '../scss/style.scss';
-import L from "leaflet";                 
-import "leaflet/dist/leaflet.css";  
-import { initMap, getCoordinates} from './map.js';
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { initMap, getCoordinates, getViewPoints } from './map.js';
 
 
 const searchForm = document.getElementById("search-form");
@@ -13,9 +13,7 @@ searchForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const place = searchInput.value;
+    const coordinates = await getCoordinates(place);
 
-    if(place) {
-        await getCoordinates(place);
-    }
 
 });
