@@ -2,6 +2,7 @@ import '../scss/style.scss';
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { initMap, getCoordinates, getViewPoints } from './map.js';
+import { getBirds } from './bird.js';
 
 
 const searchForm = document.getElementById("search-form");
@@ -14,6 +15,10 @@ searchForm.addEventListener("submit", async (event) => {
 
     const place = searchInput.value;
     const coordinates = await getCoordinates(place);
+
+    if(coordinates) {
+        await getBirds(coordinates.lon, coordinates.lat);
+    }
 
 
 });

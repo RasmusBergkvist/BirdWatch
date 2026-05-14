@@ -3,7 +3,7 @@
 let map;
 let marker;
 let viewPoints;
-const errorMessage = document.getElementById("error-message");
+const errorMap = document.getElementById("error-map");
 
 /**
  * initMap
@@ -37,7 +37,7 @@ function initMap() {
  * @returns {Promise <{lat: number, lon: number, name: string}> } - Returnerar ett objekt koordinater och namn från sökning.
  */
 async function getCoordinates(place) {
-    errorMessage.innerHTML = "";
+    errorMap.innerHTML = "";
 
     try {
         //Validerar input
@@ -76,8 +76,8 @@ async function getCoordinates(place) {
 
         //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.
     } catch (error) {
-        if (errorMessage) {
-            errorMessage.innerHTML = error.message;
+        if (errorMap) {
+            errorMap.innerHTML = error.message;
         }
         console.error("Felmeddelande: ", error);
 
@@ -86,18 +86,25 @@ async function getCoordinates(place) {
 }
 
 
+/**
+ * Hämtar fågeltorn, naturreservat, utsiktstorn) från Overpass API inom en radie av 10 km och sätter ut markörer på kartan.
+ * 
+ * @param {number} lat - Latitud för sökningen
+ * @param {number} lon - Longitud för sökkningen
+ * @returns {void>}
+ */
 async function getViewPoints(lat, lon) {
 
-    //Hämtar fågeltorn 10 km omrking koordinaterna.
+    //Hämtar fågelställen 5 km omrking koordinaterna.
     try {
         //Rensar tidigare markörer
         viewPoints.clearLayers();
 
 
         const query = `[out:json][timeout:15];(
-  nwr["leisure"="nature_reserve"](around:10000,${lat},${lon});
-  nwr["leisure"="bird_hide"](around:10000,${lat},${lon});
-  nwr["man_made"="observation_tower"](around:10000,${lat},${lon});
+  nwr["leisure"="nature_reserve"](around:5000,${lat},${lon});
+  nwr["leisure"="bird_hide"](around:5000,${lat},${lon});
+  nwr["man_made"="observation_tower"](around:5000,${lat},${lon});
               );
             out center;`;
 
