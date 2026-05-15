@@ -1,6 +1,7 @@
 "use strict";
 
 const errorBird = document.getElementById("error-bird");
+const birdList = document.getElementById("birdlist");
 
 const apiKey = "";
 
@@ -8,47 +9,38 @@ const apiKey = "";
 /**
  * getBirds
  * 
- * Hämtar inrapporterade fåglar på sökt plats med SLU:s API. 
- * @param {number} longitud 
+ * Hämtar inrapporterade fåglar på sökt plats med e-bird:s API. 
  * @param {number} latitud
+ * @param {number} longitud 
  */
-async function getBirds(lon, lat) {
+async function getBirds(lat, lon) {
+    const url = `https://api.ebird.org/v2/data/obs/geo/recent?lat=${lat}&lng=${lon}&dist=25&maxResults=25&locale=sv`;
 
     try {
-        //Skickar ett POST-anrop med sökparametrar i request body.
-const response = await fetch(
-            "https://api.artdatabanken.se/species-observation-system/v1/Observations/Search",
+        //Skickar ett GET-anrop för att inhämta data.
+const response = await fetch(url,
             {
-                method: "POST",
+                method: "GET",
 
-                ///Headers innehåller api-nyckel, samt att JSON-data ska användas vid förfrågan och svar.
+                ///Headers innehåller api-nyckel samt JSON-data ska skickas vid svar.
                 headers: {
-                    "Ocp-Apim-Subscription-Key": apiKey,
-                    "Content-Type": "application/json",
+                    "X-eBirdApiToken": apiKey,
                     "Accept": "application/json"
                 },
 
-                //Sökparametrar skickas med JSON-data med latitud, longitud, 5 km radie, taxonId för fåglar (taxonIds: [4000104]).
-                body: JSON.stringify({
-                    latitude: lat,
-                    longitude: lon,
-                    radius: 5000,
-                    taxonIds: [4000104]
-                }),
-            }
-        );
+    });
  
         if(!response.ok) {
             throw new Error("Det gick inte att hämta fågeldata just nu");
         }
 
            const data = await response.json();
+           console.log("Statuskod:", response.status)
 
            console.log("Data från api:", data );
-           console.log("Antal:", data.records.length);
 
-        Kontroll om sökningen gav träff.
-        if (!data.records || data.records === 0) {
+       // Kontroll om sökningen gav träff.
+        if (!data || data.length === 0) {
             throw new Error("Inga fåglar hittades på orten");
             return;
         }
@@ -62,5 +54,7 @@ const response = await fetch(
         
     }
 }
+
+
 
 export {getBirds};

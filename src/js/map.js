@@ -50,6 +50,7 @@ async function getCoordinates(place) {
 
         if (!response.ok) {
             throw new Error("Det gick inte inte hämta platsen. Försök igen senare!");
+             return;
         }
         const data = await response.json();
 

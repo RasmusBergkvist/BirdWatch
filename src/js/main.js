@@ -17,7 +17,7 @@ searchForm.addEventListener("submit", async (event) => {
     const coordinates = await getCoordinates(place);
 
     if(coordinates) {
-        await getBirds(coordinates.lon, coordinates.lat);
+        await getBirds(coordinates.lat, coordinates.lon);
     }
 
 
