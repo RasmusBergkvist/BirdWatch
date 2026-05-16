@@ -10,17 +10,17 @@ const apiKey = "";
  * getBirds
  * Hämtar inrapporterade fåglar på sökt plats med e-bird:s API. 
  * 
- * @param {number} latitud
- * @param {number} longitud 
+ * @param {number} lat- latitud till den sökta platsen.
+ * @param {number} lon - latitud till den sökta platsen. 
  * @returns {Promise<Array>} Returnerar en array med fågelobservationer.
  */
 async function getBirds(lat, lon) {
-      //Hämtar 25 fågelobservationer från de 30 senaste dagarna inom en radie på 25 km från den sökta platsen.
+    //Hämtar 25 fågelobservationer från de 30 senaste dagarna inom en radie på 25 km från den sökta platsen.
     const url = `https://api.ebird.org/v2/data/obs/geo/recent?sppLocale=sv&lat=${lat}&lng=${lon}&dist=25&maxResults=25`;
 
     try {
         //Skickar ett GET-anrop för att inhämta data.
-const response = await fetch(url,
+        const response = await fetch(url,
             {
                 method: "GET",
 
@@ -30,47 +30,90 @@ const response = await fetch(url,
                     "Accept": "application/json"
                 },
 
-    });
- 
-        if(!response.ok) {
+            });
+
+        if (!response.ok) {
             throw new Error("Det gick inte att hämta fågeldata just nu");
         }
 
-           const obsData = await response.json();
-           console.log("Statuskod:", response.status)
+        const obsData = await response.json();
+        console.log("Statuskod:", response.status)
 
-           console.log("Data från api:", obsData );
+        console.log("Data från api:", obsData);
 
-       // Kontroll om sökningen gav träff.
+        // Kontroll om sökningen gav träff.
         if (!obsData || obsData.length === 0) {
             throw new Error("Inga fåglar hittades på orten");
             return;
         }
 
-         //Anropar funktionen renderBirds
-        renderBirds(obsData);
+        //Anropar funktionen getBirdInfo
+        getBirdInfo(obsData);
 
         return obsData;
 
-     //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.      
-    } catch(error) {
-          if (errorBird) {
+        //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.      
+    } catch (error) {
+        if (errorBird) {
             errorBird.innerHTML = error.message;
         }
         console.error("Felmeddelande: ", error);
-        
+
     }
 }
 
 
 /**
- * renderBirds
- * Loopar igenom fågeldata och skapar HTML-element som skrivs ut till DOM.
+ * getBirdInfo
  * 
- * @param {Array} - Array med fågelobservationer från eBird API.
+ * Loopar igenom obsData och lägger till data från Wikipedia (sammanfattning,bild och länk).
+ * @param {Array} obsData - Array med fågelobeservationer från E-birds API.
  */
- function renderBirds(obsData) {
-    if(!birdList) return;
+async function getBirdInfo(obsData) {
+
+    // Loopar igenom listan och sparas i variabel Bird vid varje varv
+    for (const bird of obsData) {
+
+        try {
+            const response = await fetch(`https://sv.wikipedia.org/api/rest_v1/page/summary/${bird.comName}`);
+
+            if (!response.ok) {
+                throw new Error("Det gick inte att hämta information om fåglar just nu.");
+            }
+
+            const wikiData = await response.json();
+
+            if (!wikiData) {
+                throw new Error("Ingen information om fåglar hittades");
+                return;
+            }
+
+            //Sparar wikidatan i bird-objeket med information, bild och länk till artikel
+            bird.extract = wikiData.extract || "Information saknas."
+            bird.thumbnail = wikiData.thumbnail.source || "";
+            bird.url = wikiData.content_urls.desktop.page || "#" //Om länk saknas
+
+
+        } catch (error) {
+            if (errorBird) {
+                errorBird.innerHTML = error.message;
+            }
+
+        }
+    }
+
+    renderBirds(obsData);
+}
+
+
+/**
+ * renderBirds
+ * Loopar igenom obsData och skapar HTML-element som skrivs ut till DOM.
+ * 
+ * @param {Array} obsData - Array med fågelobservationer från eBird API och fågelinformation från WikiPedia.
+ */
+function renderBirds(obsData) {
+    if (!birdList) return;
 
     //Rensar listan från tidigare sökning.
     birdList.innerHTML = "";
@@ -82,17 +125,25 @@ const response = await fetch(url,
         articleEl.className = "article-bird";
 
         articleEl.innerHTML = `
+        <div class="art-left">
+        <img src="${bird.thumbnail}" alt="${bird.comName}" class="bird-img">
+        <p><strong>Plats: </strong>${bird.locName}</p>
+        <p><strong>Datum: ${bird.obsDt}</strong></p>
+        </div>
+         <div class="art-right">
         <h3>${bird.comName}</h3>
-        <p>${bird.sciName}</p>
-        <p>Plats: ${bird.locName}</p>
-        <p>Datum: ${bird.obsDt}</p>
-        `
+        <p><i>${bird.sciName}</i></p>
+        <p>${bird.extract}</p>
+         <a href="${bird.url}" class="bird-link" target="_blank" rel="noreferrer noopener">Läs mer om ${bird.comName}</a>
+        </div>
+
+        `;
 
         birdList.appendChild(articleEl);
 
-        
+
     });
 
-} 
+}
 
-export {getBirds};
+export { getBirds };
