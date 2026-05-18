@@ -4,7 +4,7 @@
     background-color: variables.$primary-color;
     color: variables.$text-light;
     font-size: variables.$text-size;
-    font-weight: strong;
+    font-weight: 700;
     padding: 10px 16px;
     border-radius: 5px;
     border: none;
@@ -26,14 +26,82 @@
 
 }
 
-.bird-img {
-    max-width: 200px;
-    height: auto;
-    margin-left: 10px;
+
+/***********************************/
+/************ Birdlist  ***********/
+/*********************************/
+
+//Animination: rendering av birdlist
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.birdlist {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.8s ease-out forwards; // Animering fadeIn
+}
+
+
+// Artikelkort 
+.article-bird {
+    display: flex;
+    max-width: 700px;
+    background-color: #A3A08C;
+    color: variables.$text-light;
+    padding: 2rem;
+    gap: 1rem;
+    margin: 0.5rem auto;
+    border-radius: 8px;
+
+
+    //Inför hover-effekt
+    transition: transform 0.4s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
+    }
 
 }
 
+
+//Bild, datum och plats i artikelkort
+.art-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 0;
+}
+
+.bird-img {
+    max-width: 200px;
+    height: auto;
+}
+
+//Text och länkar i artikelkort
+.art-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    
+}
+
+.bird-name {
+    text-transform: capitalize;
+}
+
+
 .bird-link {
-    color: variables.$primary-color;
     font-weight: 700;
+    margin-top: auto;
+    text-align: right;
+    
 }

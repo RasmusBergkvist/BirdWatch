@@ -127,11 +127,11 @@ function renderBirds(obsData) {
         articleEl.innerHTML = `
         <div class="art-left">
         <img src="${bird.thumbnail}" alt="${bird.comName}" class="bird-img">
+        <p><strong>Datum: </strong>${bird.obsDt}</p>
         <p><strong>Plats: </strong>${bird.locName}</p>
-        <p><strong>Datum: ${bird.obsDt}</strong></p>
         </div>
          <div class="art-right">
-        <h3>${bird.comName}</h3>
+        <h3 class="bird-name">${bird.comName}</h3>
         <p><i>${bird.sciName}</i></p>
         <p>${bird.extract}</p>
          <a href="${bird.url}" class="bird-link" target="_blank" rel="noreferrer noopener">Läs mer om ${bird.comName}</a>
