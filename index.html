@@ -22,12 +22,12 @@
 
     <main>
       <section class="page-section">
-        <h2>Hitta fågelställe</h2>
+        <h2>Hitta fåglar</h2>
       
           <form id="search-form" class= "search-wrapper">
-            <label for="search">Sök ort för att hitta fågeltorn i närheten</label>
+            <label for="search">Sök efter en plats för att hitta fågelställen och fågelobservationer.</label>
             <span id="error-map" class="error"></span>
-            <input type="text" id="search" name="search" placeholder="Sök ort">
+            <input type="text" id="search" name="search" placeholder="Ex. Hornborgarsjön">
             <button type="submit" class="search-btn">Sök</button>
           </form>
 
@@ -38,6 +38,12 @@
 
 
       </section>
+      
+      <div id="loader" class="spinner-wrapper hidden">
+      <div class="spinner"></div>
+      <img src="/feather.svg" class="spinner-logo" alt="fjäder">
+      </div>
+
       <div id="birdlist" class="birdlist"></div>
     </main>
 

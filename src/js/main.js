@@ -7,6 +7,7 @@ import { getBirds } from './bird.js';
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search");
+const loader = document.getElementById("loader");
 
 initMap();
 
@@ -14,11 +15,28 @@ searchForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const place = searchInput.value;
-    const coordinates = await getCoordinates(place);
 
-    if(coordinates) {
-        await getBirds(coordinates.lat, coordinates.lon);
-    }
+    //Visar ladddningsanimation
+    if (loader) { loader.classList.remove("hidden"); }
 
+    try {
+        const coordinates = await getCoordinates(place);
+
+        if (coordinates) {
+
+            //Inväntar svar från getBirds och getViewPoints.
+            await Promise.all([
+            getBirds(coordinates.lat, coordinates.lon),
+            getViewPoints(coordinates.lat, coordinates.lon)
+        ]);
+    } 
+} catch (error) {
+    console.error("Felmeddelande: ", error);
+
+} finally {
+    //Döljer laddningsanimation
+    if (loader) { loader.classList.add("hidden"); }
+
+}
 
 });

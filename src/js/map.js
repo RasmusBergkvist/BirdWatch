@@ -50,7 +50,7 @@ async function getCoordinates(place) {
 
         if (!response.ok) {
             throw new Error("Det gick inte inte hämta platsen. Försök igen senare!");
-             return;
+            return;
         }
         const data = await response.json();
 
@@ -69,9 +69,6 @@ async function getCoordinates(place) {
 
         //Flytta kartan till nya koordinater
         map.setView([lat, lon], 12);
-
-        //Anropar funktionen getViewPoint
-        await getViewPoints(lat, lon);
 
         return { lat, lon, name };
 
@@ -102,7 +99,7 @@ async function getViewPoints(lat, lon) {
         viewPoints.clearLayers();
 
 
-        const query = `[out:json][timeout:15];(
+        const query = `[out:json][timeout:5];(
   nwr["leisure"="nature_reserve"](around:5000,${lat},${lon});
   nwr["leisure"="bird_hide"](around:5000,${lat},${lon});
   nwr["man_made"="observation_tower"](around:5000,${lat},${lon});
@@ -128,10 +125,10 @@ async function getViewPoints(lat, lon) {
             //Koordinater för kartpunkt vid träff. Om punkt saknas centreras punkten till områdets mittpunkt.
             const pointLat = element.lat || element.center.lat;
             const pointLon = element.lon || element.center.lon;
-            const pointName = element.tags.name || element.tags.description || "Utkiksplats"; // Prioritera name först med fallback ill Utkiksplats.
+            const pointName = element.tags.name || element.tags.description || "Fågelskådningsplats"; // Prioritera name först med fallback till Utkiksplats.
 
 
-            //S
+            //Skapar markörer vid platser enligt queryn.
             if (pointLat && pointLon) {
                 L.marker([pointLat, pointLon])
                     .addTo(viewPoints)
@@ -144,7 +141,11 @@ async function getViewPoints(lat, lon) {
 
 
     } catch (error) {
-        console.error(error);
+        if (errorMap) {
+            errorMap.innerHTML = error.message;
+        }
+        console.error("Felmeddelande: ", error);
+
         return;
     }
 }

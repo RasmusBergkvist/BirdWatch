@@ -13,7 +13,7 @@
     &:hover {
         background-color: #0f5235;
     }
-    
+
 }
 
 .search-btn {
@@ -22,9 +22,55 @@
 
 .map {
     width: 100%;
-    height: 50vh;        
+    height: 50vh;
 
 }
+
+/***********************************/
+/************ Spinner  ************/
+/*********************************/
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 80px;
+    height: 80px;
+     margin: 1.5rem auto;
+}
+
+.spinner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 4px solid rgb(214, 212, 212);
+    border-top-color: #0f5235;
+    border-radius: 50%;
+    animation: spin 0.8s infinite linear;
+}
+
+.spinner-logo {
+    width: 40px;
+    height: 40px;
+    
+}
+
+.hidden {
+    display: none;
+}
+
+
 
 
 /***********************************/
@@ -37,6 +83,7 @@
         opacity: 0;
         transform: translateY(-40px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -54,6 +101,7 @@
 .article-bird {
     display: flex;
     max-width: 700px;
+    width: 100%;
     background-color: #A3A08C;
     color: variables.$text-light;
     padding: 2rem;
@@ -89,9 +137,10 @@
 //Text och länkar i artikelkort
 .art-right {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 0.5rem;
-    
+
 }
 
 .bird-name {
@@ -103,5 +152,5 @@
     font-weight: 700;
     margin-top: auto;
     text-align: right;
-    
+
 }
