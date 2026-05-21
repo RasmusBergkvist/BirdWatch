@@ -1,24 +1,34 @@
-@use './variables';
+@use './variables' as *;
+@use './mixins' as *;
 
-@mixin button {
-    background-color: variables.$primary-color;
-    color: variables.$text-light;
-    font-size: variables.$text-size;
-    font-weight: 700;
-    padding: 10px 16px;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-
-    &:hover {
-        background-color: #0f5235;
-    }
-
-}
 
 .search-btn {
     @include button;
+    padding: 8px 16px;
+    font-weight: 700;
 }
+
+.theme-btn {
+    @include button;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    gap: 8px;
+    padding: 4px 8px;
+    position: absolute;
+    right: 1rem;
+    top: auto;
+
+    body.dark & {
+        @include theme-styles($light-style: false);
+        background-color: $primary-color-dark;
+
+        &:hover {
+            background-color: $primary-color;
+        }
+    }
+}
+
 
 .map {
     width: 100%;
@@ -47,7 +57,7 @@
     position: relative;
     width: 80px;
     height: 80px;
-     margin: 1.5rem auto;
+    margin: 1.5rem auto;
 }
 
 .spinner {
@@ -58,12 +68,23 @@
     border-top-color: #0f5235;
     border-radius: 50%;
     animation: spin 0.8s infinite linear;
+
+    body.dark & {
+        border-color: rgba(255, 255, 255, 0.2);
+        border-top-color: $primary-color;
+    }
 }
 
 .spinner-logo {
     width: 40px;
     height: 40px;
-    
+    fill: currentColor;
+    color: black;
+
+    body.dark & {
+        @include theme-styles($light-style: false);
+        color: #fff;
+    }
 }
 
 .hidden {
@@ -93,7 +114,7 @@
 .birdlist {
     display: flex;
     flex-direction: column;
-    animation: fadeIn 0.8s ease-out forwards; // Animering fadeIn
+    animation: fadeIn 0.8s ease-out forwards;
 }
 
 
@@ -102,12 +123,13 @@
     display: flex;
     max-width: 700px;
     width: 100%;
-    background-color: #A3A08C;
-    color: variables.$text-light;
+    background-color: $box-color;
+    color: $text-light;
     padding: 2rem;
     gap: 1rem;
     margin: 0.5rem auto;
     border-radius: 8px;
+    border: 1px solid rgba(113, 114, 100, 0.08);
 
 
     //Inför hover-effekt
@@ -116,6 +138,18 @@
     &:hover {
         transform: scale(1.02);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
+    }
+
+    body.dark & {
+        @include theme-styles($light-style: false);
+        background-color: $box-color-dark;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        &:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+
     }
 
 }

@@ -9,39 +9,59 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>birdwatch</title>
+  <title>BirdWatch</title>
 </head>
 
 <body>
 
   <div class="container">
+
     <header>
       <h1>BirdWatch</h1>
+
+      <button id="theme-switch" class="theme-btn" aria-label="Byt mellan mörkt och ljust tema">
+        <span class="material-symbols-outlined">
+          dark_mode
+        </span>Mörkt tema
+      </button>
+
     </header>
 
     <main>
+
       <section class="page-section">
         <h2>Hitta fåglar</h2>
-      
-          <form id="search-form" class= "search-wrapper">
-            <label for="search">Sök efter en plats för att hitta fågelställen och fågelobservationer.</label>
-            <span id="error-map" class="error"></span>
-            <input type="text" id="search" name="search" placeholder="Ex. Hornborgarsjön">
-            <button type="submit" class="search-btn">Sök</button>
-          </form>
+
+        <form id="search-form" class="search-wrapper">
+          <label for="search">Sök efter en plats för att hitta fågelställen och fågelobservationer.</label>
+          <span id="error-map" class="error"></span>
+          <input type="text" id="search" name="search" placeholder="Ex. Hornborgarsjön">
+          <button type="submit" class="search-btn">Sök</button>
+        </form>
 
 
-          <div id="map" class="map"></div>
-          <span id="error-bird" class="error"></span>
+        <div id="map" class="map"></div>
+        <span id="error-bird" class="error"></span>
 
 
 
       </section>
-      
+
       <div id="loader" class="spinner-wrapper hidden">
-      <div class="spinner"></div>
-      <img src="/feather.svg" class="spinner-logo" alt="fjäder">
+        <div class="spinner"></div>
+        <svg class="spinner-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+          <rect width="256" height="256" fill="none" />
+          <line x1="184" y1="72" x2="32" y2="224" fill="none" stroke="currentColor" stroke-linecap="round"
+            stroke-linejoin="round" stroke-width="16" />
+          <path d="M146.34,189.66a8,8,0,0,1-5.65,2.34H64V115.31a8,8,0,0,1,2.34-5.65L136.4,40.4a56,56,0,0,1,79.2,79.2Z"
+            fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" />
+          <line x1="112" y1="64.52" x2="112" y2="144" fill="none" stroke="currentColor" stroke-linecap="round"
+            stroke-linejoin="round" stroke-width="16" />
+          <line x1="136" y1="120" x2="215.2" y2="120" fill="none" stroke="currentColor" stroke-linecap="round"
+            stroke-linejoin="round" stroke-width="16" />
+        </svg>
       </div>
 
       <div id="birdlist" class="birdlist"></div>

@@ -3,12 +3,14 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { initMap, getCoordinates, getViewPoints } from './map.js';
 import { getBirds } from './bird.js';
+import { theme } from './theme.js';
 
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search");
 const loader = document.getElementById("loader");
 
+theme();
 initMap();
 
 searchForm.addEventListener("submit", async (event) => {

@@ -1,0 +1,31 @@
+@use './variables' as *;
+
+//Knappar
+@mixin button {
+    background-color: $primary-color;
+    color: $text-light;
+    font-size: $text-size;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $primary-color-dark;
+    }
+
+}
+
+
+//Mörkt/ljust tema
+@mixin theme-styles($light-style: true) {
+    @if $light-style {
+        background-color: $bg-color;
+        color: $text-dark;
+
+    }
+
+    @else {
+        background-color: $bg-color-dark;
+        color: $text-light;
+    }
+}
