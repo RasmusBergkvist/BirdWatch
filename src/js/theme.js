@@ -1,12 +1,18 @@
 //Dark eller light mode
 const themeBtn = document.querySelector("#theme-switch");
 
-
+/**
+ * theme
+ * 
+ * Växlar mellan ljust och mörkt tema vid klick på tema-knappen.
+ * Kontrollerar även om webbläsarens inställning har ljust eller mörkt tema.
+ *  
+ */
 function theme() {
 
     if (!themeBtn) return;
 
-    //Kollar om webbläsaren är intsällt på mörkt tema
+    //Kollar om webbläsaren är inställt på mörkt tema
     let currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
     //Lägger till rätt tema-klass på body samt ändrar knappens text och ikon beroende på tema.

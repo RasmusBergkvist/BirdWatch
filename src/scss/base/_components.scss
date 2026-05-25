@@ -8,6 +8,7 @@
     font-weight: 700;
 }
 
+
 .theme-btn {
     @include button;
     display: flex;
@@ -26,6 +27,43 @@
         &:hover {
             background-color: $primary-color;
         }
+    }
+}
+
+/*
+
+*/
+@keyframes slideIn {
+    from {
+        transform: translateX(100px)
+    }
+    to {
+        transform: translateX(0)
+    }
+}
+
+.top-btn {
+    @include button;
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 120px;
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+    z-index: 900;
+    cursor: pointer;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+    &.show {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        animation: slideIn 0.5s ease-out forwards;
+    }
+
+    .arrow {
+        font-size: 28px;
     }
 }
 

@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import { initMap, getCoordinates, getViewPoints } from './map.js';
 import { getBirds } from './bird.js';
 import { theme } from './theme.js';
+import { scrollToTop } from './scroll.js';
 
 
 const searchForm = document.getElementById("search-form");
@@ -12,6 +13,7 @@ const loader = document.getElementById("loader");
 
 theme();
 initMap();
+scrollToTop();
 
 searchForm.addEventListener("submit", async (event) => {
     event.preventDefault();
