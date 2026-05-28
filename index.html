@@ -19,35 +19,31 @@
   <div class="container">
 
     <header>
-      <h1>BirdWatch</h1>
+      <img src="./logo.svg" alt="ikon på fågel med texten BirdWatch" class="logo" width="308" height="150">
 
       <button id="theme-switch" class="theme-btn" aria-label="Byt mellan mörkt och ljust tema">
         <span class="material-symbols-outlined">
           dark_mode
-        </span>Mörkt tema
+        </span>Mörkt läge
       </button>
 
     </header>
 
     <main>
 
-      <section class="page-section">
-        <h2>Hitta fåglar</h2>
+      <section class="search-section">
+        <h1>Hitta fåglar</h1>
 
-        <form id="search-form" class="search-wrapper">
+        <form id="search-form" class="search-form">
           <label for="search">Sök efter en plats för att hitta fågelställen och fågelobservationer.</label>
           <span id="error-map" class="error"></span>
           <input type="text" id="search" name="search" placeholder="Ex. Hornborgarsjön">
           <button type="submit" class="search-btn">Sök</button>
         </form>
-
+      </section>
 
         <div id="map" class="map"></div>
         <span id="error-bird" class="error"></span>
-
-
-
-      </section>
 
       <div id="loader" class="spinner-wrapper hidden">
         <div class="spinner"></div>
@@ -64,7 +60,10 @@
         </svg>
       </div>
 
-      <div id="birdlist" class="birdlist"></div>
+      <section id="bird-section">
+        <h2 id="place-heading"></h2>
+        <div id="birdlist" class="birdlist"></div>
+      </section>
 
       <button id="topBtn" class="top-btn"><span class="material-symbols-outlined arrow">
           arrow_upward

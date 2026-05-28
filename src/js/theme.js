@@ -18,10 +18,10 @@ function theme() {
     //Lägger till rätt tema-klass på body samt ändrar knappens text och ikon beroende på tema.
     if(currentTheme) {
         document.body.classList.add("dark");
-        themeBtn.innerHTML = '<span class="material-symbols-outlined">light_mode</span> Ljust tema';
+        themeBtn.innerHTML = '<span class="material-symbols-outlined">light_mode</span> Ljust läge';
     } else {
          document.body.classList.add("light");
-         themeBtn.innerHTML = '<span class="material-symbols-outlined">dark_mode</span> Mörkt tema';
+         themeBtn.innerHTML = '<span class="material-symbols-outlined">dark_mode</span> Mörkt läge';
     }
 
     //Lyssnar efter klicka på temaknappen.
@@ -35,9 +35,9 @@ function theme() {
 
         //Ändrar knappens text och ikon efter klick.
         if (currentTheme) {
-            themeBtn.innerHTML = '<span class="material-symbols-outlined">light_mode</span> Ljust tema';
+            themeBtn.innerHTML = '<span class="material-symbols-outlined">light_mode</span> Ljust läge';
         } else {
-            themeBtn.innerHTML = '<span class="material-symbols-outlined">dark_mode</span> Mörkt tema';
+            themeBtn.innerHTML = '<span class="material-symbols-outlined">dark_mode</span> Mörkt läge';
         }
 
     });

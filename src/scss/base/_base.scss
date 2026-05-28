@@ -31,9 +31,19 @@ main {
     flex: 1;
 }
 
-h1 {
-    color: $text-light;
+h2, .place-text {
+    text-align: center;
 }
+
+h2 {
+    font-size: 1.7rem;
+}
+
+
+.place-text {
+ margin-bottom: 10px;
+}
+
 
 p,
 input {

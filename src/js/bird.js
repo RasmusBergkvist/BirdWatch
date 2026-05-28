@@ -54,7 +54,7 @@ async function getBirds(lat, lon) {
         //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.      
     } catch (error) {
         if (errorBird) {
-            errorBird.innerHTML = error.message;
+            errorBird.innerHTML = `<span class="material-symbols-outlined">error</span>${error.message}`;
         }
         console.error("Felmeddelande: ", error);
 
@@ -97,7 +97,7 @@ async function getBirdInfo(obsData) {
 
         } catch (error) {
             if (errorBird) {
-                errorBird.innerHTML = error.message;
+                errorBird.innerHTML = `<span class="material-symbols-outlined">error</span>${error.message}`;
             }
 
         }
@@ -137,8 +137,8 @@ function renderBirds(obsData) {
         <p><strong>Plats: </strong>${bird.locName}</p>
         </div>
          <div class="art-right">
-        <h3 class="bird-name">${bird.comName}</h3>
-        <p><i>${bird.sciName}</i></p>
+         <h3 class="bird-name">${bird.comName}</h3>
+        <p class="bird-latin"><i>${bird.sciName}</i></p>
         <p>${bird.extract}</p>
          <a href="${bird.url}" class="bird-link" target="_blank" rel="noreferrer noopener">Läs mer om ${bird.comName}</a>
         </div>

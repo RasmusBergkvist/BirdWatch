@@ -8,7 +8,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1440px;
     min-height: 100vh;
     margin: 0 auto;
 }
@@ -19,7 +19,7 @@ footer {
     align-items: center;
     justify-content: center;
     background-color: $primary-color;
-    height: 100px;
+    height: 120px;
     position: relative;
 
     body.dark & {
@@ -27,26 +27,41 @@ footer {
     }
 }
 
-
-.page-section {
-    max-width: 700px;
-    width: 100%;
-    margin: 2rem auto;
+.logo {
+    height: 110px;
+    width: auto;
 }
 
 
-.search-wrapper {
+.search-section, .map {
+    max-width: 800px;
+    width: 100%;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+
+.search-form {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-
-    margin-block: 1rem;
+    margin: 1rem auto;
+    
     width: 100%;
     max-width: 500px;
 
     label,
     .error {
         width: 100%;
+    }
+
+    .error {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        color: rgb(224, 39, 39);
+        font-weight: 700;
+        
     }
 
 
@@ -60,7 +75,96 @@ footer {
     }
 }
 
+    .bird-section {
+        padding-block: 1rem;
+    }
+
+//Bild, datum och plats i artikelkort
+.art-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0;
+}
+
+.bird-img {
+    max-width: 200px;
+    height: auto;
+}
+
+//Text och länkar i artikelkort
+.art-right {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+.bird-name {
+    text-transform: capitalize;
+}
+
+
+.bird-link {
+    font-weight: 700;
+    margin-top: auto;
+    text-align: right;
+
+}
+
+
+
 
 footer {
+    margin-top: 1rem;
     gap: 2rem;
+}
+
+@media screen and (max-width: 767px) {
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding: 1rem;
+        position: relative;
+
+        .theme-btn {
+            position: static;
+            margin-top: 2px;
+        }
+    }
+
+    .search-section, .bird-section {
+        width: 100%;
+        padding-inline: 1rem;
+
+    } 
+
+    
+    .article-bird {
+        flex-direction: column;
+        width: auto;
+        margin-inline: 1rem;
+        padding: 1rem;
+    
+    }
+
+ 
+    .bird-img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
 }

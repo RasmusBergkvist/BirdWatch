@@ -10,6 +10,7 @@ import { scrollToTop } from './scroll.js';
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search");
 const loader = document.getElementById("loader");
+const placeHeading = document.getElementById("place-heading");
 
 theme();
 initMap();
@@ -33,6 +34,14 @@ searchForm.addEventListener("submit", async (event) => {
             getBirds(coordinates.lat, coordinates.lon),
             getViewPoints(coordinates.lat, coordinates.lon)
         ]);
+
+        if(placeHeading) {
+            const location = coordinates.name || place;
+            placeHeading.innerHTML = `
+            <h2>Fåglar nära ${location}</h2>
+            <p class="place-text">Skådats inom 20 km.</p>              
+            `;
+        }
     } 
 } catch (error) {
     console.error("Felmeddelande: ", error);

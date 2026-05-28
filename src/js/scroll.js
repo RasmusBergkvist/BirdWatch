@@ -1,5 +1,5 @@
 /**
- * scrollButton
+ * scrollToTop
  * 
  * Knappen blir synlig när scrollning har passerat 500 px.
  * Vid klick på knappen kommer man till webbläsarens topp igen.
@@ -12,7 +12,7 @@ function scrollToTop() {
     //Lyssnar efter scroll i webbläsaren
     window.addEventListener("scroll", () => {
 
-        //Toggle till klassen show när scrollning passerat 500 px.
+        //Toggle till klassen show när scrollning passerat 1000 px.
         topBtn.classList.toggle("show", window.scrollY > 1000);
 
     });

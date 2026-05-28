@@ -65,7 +65,7 @@ async function getCoordinates(place) {
         //Hämtar lattitude, longtitude och namn från sökträffen
         const lat = parseFloat(location.lat);
         const lon = parseFloat(location.lon);
-        const name = location.display_name;
+        const name = location.name;
 
         //Flytta kartan till nya koordinater
         map.setView([lat, lon], 12);
@@ -75,7 +75,7 @@ async function getCoordinates(place) {
         //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.
     } catch (error) {
         if (errorMap) {
-            errorMap.innerHTML = error.message;
+            errorMap.innerHTML = `<span class="material-symbols-outlined">error</span>${error.message}`;
         }
         console.error("Felmeddelande: ", error);
 
@@ -116,7 +116,7 @@ async function getViewPoints(lat, lon) {
 
         //Kontroll om sökningen gav träff.
         if (!data.elements || data.elements.length === 0) {
-            throw new Error("Inga fågelställen hittades på orten");
+            throw new Error("Inga fågelställen hittades. Prova att söka på en annan ort.");
             return;
         }
 
@@ -142,7 +142,7 @@ async function getViewPoints(lat, lon) {
 
     } catch (error) {
         if (errorMap) {
-            errorMap.innerHTML = error.message;
+            errorMap.innerHTML = `<span class="material-symbols-outlined">error</span>${error.message}`;
         }
         console.error("Felmeddelande: ", error);
 
