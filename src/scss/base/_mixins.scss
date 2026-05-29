@@ -5,7 +5,6 @@
     background-color: $primary-color;
     color: $text-light;
     font-size: $text-size;
-    border-radius: 5px;
     border: none;
     cursor: pointer;
 
@@ -16,7 +15,7 @@
 }
 
 
-//Mörkt/ljust tema
+//Mörkt och ljust tema
 @mixin theme-styles($light-style: true) {
     @if $light-style {
         background-color: $bg-color;

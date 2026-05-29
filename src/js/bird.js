@@ -139,7 +139,7 @@ function renderBirds(obsData) {
          <div class="art-right">
          <h3 class="bird-name">${bird.comName}</h3>
         <p class="bird-latin"><i>${bird.sciName}</i></p>
-        <p>${bird.extract}</p>
+        <p class="bird-text">${bird.extract}</p>
          <a href="${bird.url}" class="bird-link" target="_blank" rel="noreferrer noopener">Läs mer om ${bird.comName}</a>
         </div>
 

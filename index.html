@@ -16,34 +16,37 @@
 
 <body>
 
+
+
+  <header>
+    <img src="./logo.svg" alt="ikon på fågel med texten BirdWatch" class="logo" width="308" height="150">
+
+    <button id="theme-switch" class="theme-btn" aria-label="Byt mellan mörkt och ljust tema">
+      <span class="material-symbols-outlined">
+        dark_mode
+      </span>Mörkt läge
+    </button>
+
+  </header>
   <div class="container">
-
-    <header>
-      <img src="./logo.svg" alt="ikon på fågel med texten BirdWatch" class="logo" width="308" height="150">
-
-      <button id="theme-switch" class="theme-btn" aria-label="Byt mellan mörkt och ljust tema">
-        <span class="material-symbols-outlined">
-          dark_mode
-        </span>Mörkt läge
-      </button>
-
-    </header>
-
     <main>
 
       <section class="search-section">
-        <h1>Hitta fåglar</h1>
+        <h1>Upptäck fåglar nära dig!</h1>
+        <p>Sök efter en plats för att visa fågelställen på kartan och se vilka fåglar som har skådats i området. </p>
 
         <form id="search-form" class="search-form">
-          <label for="search">Sök efter en plats för att hitta fågelställen och fågelobservationer.</label>
-          <span id="error-map" class="error"></span>
+         
+          <label for="search">Sök plats</label>
           <input type="text" id="search" name="search" placeholder="Ex. Hornborgarsjön">
-          <button type="submit" class="search-btn">Sök</button>
+          <button type="submit" class="search-btn"><span class="material-symbols-outlined">search</span>Sök</button>
+          <span id="error-map" class="error"></span>
+           
         </form>
       </section>
 
-        <div id="map" class="map"></div>
-        <span id="error-bird" class="error"></span>
+      <div id="map" class="map"></div>
+      <span id="error-bird" class="error"></span>
 
       <div id="loader" class="spinner-wrapper hidden">
         <div class="spinner"></div>
@@ -70,12 +73,13 @@
         </span></button>
 
     </main>
-    <footer>
-      <p><strong>Av: </strong>Rasmus Bergkvist, 2026</p>
-      <p><strong>Kurs: </strong><a href="https://www.miun.se/utbildning/kursplaner-och-utbildningsplaner/DT211G/"
-          target="_blank" rel="noopener noreferrer">DT211G Frontend-baserad webbutveckling</a></p>
-    </footer>
   </div>
+  <footer>
+    <p><strong>Av: </strong>Rasmus Bergkvist, 2026</p>
+    <p><strong>Kurs: </strong><a href="https://www.miun.se/utbildning/kursplaner-och-utbildningsplaner/DT211G/"
+        target="_blank" rel="noopener noreferrer">DT211G Frontend-baserad webbutveckling</a></p>
+  </footer>
+
 
   <script type="module" src="/src/js/main.js"></script>
 </body>
