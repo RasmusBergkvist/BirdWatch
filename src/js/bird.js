@@ -7,7 +7,7 @@ const apiKey = import.meta.env.VITE_EBIRD_API_KEY;
 
 /**
  * getBirds
- * Hämtar inrapporterade fåglar på sökt plats med E-Birds API. 
+ * Hämtar inrapporterade fåglar på sökt plats med eBirds API. 
  * 
  * @param {number} lat- latitud till den sökta platsen.
  * @param {number} lon - latitud till den sökta platsen. 
@@ -37,9 +37,6 @@ async function getBirds(lat, lon) {
         }
 
         const obsData = await response.json();
-        console.log("Statuskod:", response.status)
-
-        console.log("Data från api:", obsData);
 
         // Kontroll om sökningen gav träff.
         if (!obsData || obsData.length === 0) {
@@ -67,8 +64,8 @@ async function getBirds(lat, lon) {
 /**
  * getBirdInfo
  * 
- * Loopar igenom obsData och lägger till data från Wikipedia (sammanfattning,bild och länk).
- * @param {Array} obsData - Array med fågelobeservationer från E-birds API.
+ * Loopar igenom obsData och lägger till data från Wikipedia (sammanfattning, bild och länk).
+ * @param {Array} obsData - Array med fågelobeservationer från eBirds API.
  */
 async function getBirdInfo(obsData) {
 
@@ -121,8 +118,6 @@ function renderBirds(obsData) {
 
     if (!birdList) return;
 
-    //Rensar listan från tidigare sökning.
-    birdList.innerHTML = "";
 
     // Loopar igenom observationer och skiver ut element till DOM.
     obsData.forEach((bird) => {

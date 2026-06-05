@@ -50,17 +50,19 @@ async function getCoordinates(place) {
 
         if (!response.ok) {
             throw new Error("Det gick inte inte hämta platsen. Försök igen senare!");
-            return;
+        
         }
         const data = await response.json();
 
         //Kontroll om sökningen gav träff.
         if (!data || data.length === 0) {
-            throw new Error("Platsen hittades inte. Kontrollera stavningen eller sök på en närliggande annan ort.")
+            throw new Error("Platsen hittades inte i Sverige. Kontrollera stavningen eller sök på en närliggande annan ort.")
+           
         }
 
         //Sparar träffen i location
         const location = data[0];
+
 
         //Hämtar lattitude, longtitude och namn från sökträffen
         const lat = parseFloat(location.lat);
@@ -112,11 +114,10 @@ async function getViewPoints(lat, lon) {
             throw new Error("Kunde inte hämta data om fågelställe just nu. Försök igen senare.")
         }
         const data = await response.json();
-        console.log(data);
 
         //Kontroll om sökningen gav träff.
         if (!data.elements || data.elements.length === 0) {
-            throw new Error("Inga fågelställen hittades. Prova att söka på en annan ort.");
+            throw new Error("Inga fågelställen hittades. Prova att söka på en annan svensk ort.");
             return;
         }
 

@@ -11,12 +11,11 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DT211G Frontend-baserad webbutveckling">
   <title>BirdWatch</title>
 </head>
 
 <body>
-
-
 
   <header>
     <img src="./logo.svg" alt="ikon på fågel med texten BirdWatch" class="logo" width="308" height="150">
@@ -33,20 +32,19 @@
 
       <section class="search-section">
         <h1>Upptäck fåglar nära dig!</h1>
-        <p>Sök efter en plats för att visa fågelställen på kartan och se vilka fåglar som har skådats i området. </p>
 
         <form id="search-form" class="search-form">
-         
-          <label for="search">Sök plats</label>
+
+          <label for="search">Sök efter en plats i Sverie för att visa fågelställen på kartan.</label>
           <input type="text" id="search" name="search" placeholder="Ex. Hornborgarsjön">
           <button type="submit" class="search-btn"><span class="material-symbols-outlined">search</span>Sök</button>
-          <span id="error-map" class="error"></span>
-           
+
         </form>
+        <span id="error-map" class="error"></span>
       </section>
 
       <div id="map" class="map"></div>
-      <span id="error-bird" class="error"></span>
+
 
       <div id="loader" class="spinner-wrapper hidden">
         <div class="spinner"></div>
@@ -63,9 +61,13 @@
         </svg>
       </div>
 
-      <section id="bird-section">
-        <h2 id="place-heading"></h2>
+      <section id="bird-section" class="bird-section">
+        <div  id="place-heading">
+          <h2>Fågelobservationer</h2>
+          <p class="place-text">Här ser du vilka fåglar som har skådats i området.</p>
+        </div>
         <div id="birdlist" class="birdlist"></div>
+        <span id="error-bird" class="error"></span>
       </section>
 
       <button id="topBtn" class="top-btn"><span class="material-symbols-outlined arrow">

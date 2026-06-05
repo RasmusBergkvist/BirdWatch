@@ -11,6 +11,7 @@ const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search");
 const loader = document.getElementById("loader");
 const placeHeading = document.getElementById("place-heading");
+const birdList = document.getElementById("birdlist");
 
 theme();
 initMap();
@@ -21,35 +22,39 @@ searchForm.addEventListener("submit", async (event) => {
 
     const place = searchInput.value;
 
+    //Rensar listan från tidigare sökning.
+    birdList.innerHTML = "";
+    placeHeading.innerHTML = "";
+
     //Visar ladddningsanimation
     if (loader) { loader.classList.remove("hidden"); }
 
     try {
         const coordinates = await getCoordinates(place);
 
-        if (coordinates) {
+        if (!coordinates) { return };
 
-            //Inväntar svar från getBirds och getViewPoints.
-            await Promise.all([
+        //Inväntar svar från getBirds och getViewPoints.
+        await Promise.all([
             getBirds(coordinates.lat, coordinates.lon),
             getViewPoints(coordinates.lat, coordinates.lon)
         ]);
 
-        if(placeHeading) {
+        if (placeHeading) {
             const location = coordinates.name || place;
             placeHeading.innerHTML = `
             <h2>Fåglar nära ${location}</h2>
             <p class="place-text">Skådats inom 20 km.</p>              
             `;
         }
-    } 
-} catch (error) {
-    console.error("Felmeddelande: ", error);
 
-} finally {
-    //Döljer laddningsanimation
-    if (loader) { loader.classList.add("hidden"); }
+    } catch (error) {
+        console.error("Felmeddelande: ", error);
 
-}
+    } finally {
+        //Döljer laddningsanimation
+        if (loader) { loader.classList.add("hidden"); }
+
+    }
 
 });

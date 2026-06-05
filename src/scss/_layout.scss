@@ -53,22 +53,9 @@ footer {
     width: 100%;
     max-width: 600px;
 
-    label,
-    .error {
+    label {
         width: 100%;
         font-weight: 600;
-    }
-
-    label {
-        font-size: 18px;
-    }
-
-    .error {
-        display: flex;
-        justify-content: center;
-        gap: 5px;
-        color: rgb(217, 66, 66);
-
     }
 
 
