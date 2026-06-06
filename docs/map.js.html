@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: map.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: map.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>"use strict";
+
+let map;
+let marker;
+let viewPoints;
+const errorMap = document.getElementById("error-map");
+
+/**
+ * initMap
+ * Skaparen Leaflet-karta centrerad över Sverige.
+ * @returns {void}
+ */
+function initMap() {
+    //Hämtar div-elment
+    const mapEl = document.querySelector("#map");
+
+    //Om inte div-element finnas, avbryt.
+    if (!mapEl) return;
+
+    //Kartan visar Sverige från start. 
+    map = L.map("map").setView([62.0, 15.0], 5);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        detectRetina: true,
+        attribution: '&amp;copy; &lt;a href="http://www.openstreetmap.org/copyright">OpenStreetMap&lt;/a>'
+    }).addTo(map);
+
+    //Skapar markörer som visas på kartan vid lyckat sökresultat.
+    viewPoints = L.layerGroup().addTo(map);
+}
+
+/**
+ * Hämtar koordinater från Nominatim vid sökning.
+ * 
+ * @param {string} place - Innehåller stad eller ort som söks efter.
+ * @returns {Promise&lt;{lat: number, lon: number, name: string}> } - Returnerar ett objekt koordinater och namn från sökning.
+ */
+async function getCoordinates(place) {
+    errorMap.innerHTML = "";
+
+    try {
+        //Validerar input
+        if (!place) {
+            throw new Error("Du måste söka efter en plats.")
+        }
+
+        //Hämtar data från Nominatim
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&amp;q=${place}&amp;countrycodes=se`);
+
+        if (!response.ok) {
+            throw new Error("Det gick inte inte hämta platsen. Försök igen senare!");
+        
+        }
+        const data = await response.json();
+
+        //Kontroll om sökningen gav träff.
+        if (!data || data.length === 0) {
+            throw new Error("Platsen hittades inte i Sverige. Kontrollera stavningen eller sök på en närliggande annan ort.")
+           
+        }
+
+        //Sparar träffen i location
+        const location = data[0];
+
+
+        //Hämtar lattitude, longtitude och namn från sökträffen
+        const lat = parseFloat(location.lat);
+        const lon = parseFloat(location.lon);
+        const name = location.name;
+
+        //Flytta kartan till nya koordinater
+        map.setView([lat, lon], 12);
+
+        return { lat, lon, name };
+
+        //Fångar upp eventuella fel och skriver ut felmeddelande till användaren.
+    } catch (error) {
+        if (errorMap) {
+            errorMap.innerHTML = `&lt;span class="material-symbols-outlined">error&lt;/span>${error.message}`;
+        }
+        console.error("Felmeddelande: ", error);
+
+        return;
+    }
+}
+
+
+/**
+ * Hämtar fågeltorn, naturreservat, utsiktstorn) från Overpass API inom en radie av 10 km och sätter ut markörer på kartan.
+ * 
+ * @param {number} lat - Latitud för sökningen
+ * @param {number} lon - Longitud för sökkningen
+ * @returns {void}
+ */
+async function getViewPoints(lat, lon) {
+
+    //Hämtar fågelställen 5 km omrking koordinaterna.
+    try {
+        //Rensar tidigare markörer
+        viewPoints.clearLayers();
+
+
+        const query = `[out:json][timeout:5];(
+  nwr["leisure"="nature_reserve"](around:5000,${lat},${lon});
+  nwr["leisure"="bird_hide"](around:5000,${lat},${lon});
+  nwr["man_made"="observation_tower"](around:5000,${lat},${lon});
+              );
+            out center;`;
+
+        const response = await fetch(`https://overpass-api.de/api/interpreter?data=${query}`);
+
+        if (!response.ok) {
+            throw new Error("Kunde inte hämta data om fågelställe just nu. Försök igen senare.")
+        }
+        const data = await response.json();
+
+        //Kontroll om sökningen gav träff.
+        if (!data.elements || data.elements.length === 0) {
+            throw new Error("Inga fågelställen hittades. Prova att söka på en annan svensk ort.");
+            return;
+        }
+
+        //Hämtar datan som ligger i arrayen i elements. 
+        data.elements.forEach(element => {
+            //Koordinater för kartpunkt vid träff. Om punkt saknas centreras punkten till områdets mittpunkt.
+            const pointLat = element.lat || element.center.lat;
+            const pointLon = element.lon || element.center.lon;
+            const pointName = element.tags.name || element.tags.description || "Fågelskådningsplats"; // Prioritera name först med fallback till Utkiksplats.
+
+
+            //Skapar markörer vid platser enligt queryn.
+            if (pointLat &amp;&amp; pointLon) {
+                L.marker([pointLat, pointLon])
+                    .addTo(viewPoints)
+                    .bindPopup(`&lt;strong>${pointName}&lt;/strong>`)
+
+            }
+
+        });
+
+
+
+    } catch (error) {
+        if (errorMap) {
+            errorMap.innerHTML = `&lt;span class="material-symbols-outlined">error&lt;/span>${error.message}`;
+        }
+        console.error("Felmeddelande: ", error);
+
+        return;
+    }
+}
+
+export { initMap, getCoordinates, getViewPoints };
+
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#getBirdInfo">getBirdInfo</a></li><li><a href="global.html#getBirds">getBirds</a></li><li><a href="global.html#getCoordinates">getCoordinates</a></li><li><a href="global.html#getViewPoints">getViewPoints</a></li><li><a href="global.html#initMap">initMap</a></li><li><a href="global.html#renderBirds">renderBirds</a></li><li><a href="global.html#scrollToTop">scrollToTop</a></li><li><a href="global.html#theme">theme</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Jun 06 2026 19:01:51 GMT+0200 (centraleuropeisk sommartid)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

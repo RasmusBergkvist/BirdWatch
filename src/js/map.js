@@ -34,7 +34,7 @@ function initMap() {
  * Hämtar koordinater från Nominatim vid sökning.
  * 
  * @param {string} place - Innehåller stad eller ort som söks efter.
- * @returns {Promise <{lat: number, lon: number, name: string}> } - Returnerar ett objekt koordinater och namn från sökning.
+ * @returns {Promise<{lat: number, lon: number, name: string}> } - Returnerar ett objekt koordinater och namn från sökning.
  */
 async function getCoordinates(place) {
     errorMap.innerHTML = "";
@@ -91,7 +91,7 @@ async function getCoordinates(place) {
  * 
  * @param {number} lat - Latitud för sökningen
  * @param {number} lon - Longitud för sökkningen
- * @returns {void>}
+ * @returns {void}
  */
 async function getViewPoints(lat, lon) {
 
