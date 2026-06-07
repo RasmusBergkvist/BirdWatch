@@ -1,5 +1,4 @@
 import '../scss/style.scss';
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { initMap, getCoordinates, getViewPoints } from './map.js';
 import { getBirds } from './bird.js';

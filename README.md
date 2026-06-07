@@ -1,7 +1,8 @@
 # BirdWatch
-Webbapplikationen BirdWatch riktas till fågelskådare och naturintresserade användare. Här visas fågelställen samt vilka fåglar som har skådats inom ett sökt område. Applikationen är ett projektarbete i kursen DT207G Fronend-baserad webbutveckling.
+Webbapplikationen BirdWatch riktas till fågelskådare och naturintresserade användare. Här visas fågelställen samt vilka fåglar som har skådats inom ett sökt område. Applikationen är ett projektarbete i kursen DT211G Fronend-baserad webbutveckling.
 
 ## Url till webbapplikationen
+https://project-birdwatch.netlify.app/
 
 ## Teknik
 * HTML

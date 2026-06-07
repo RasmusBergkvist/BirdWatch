@@ -10,7 +10,7 @@ const apiKey = import.meta.env.VITE_EBIRD_API_KEY;
  * Hämtar inrapporterade fåglar på sökt plats med eBirds API. 
  * 
  * @param {number} lat - latitud till den sökta platsen.
- * @param {number} lon - latitud till den sökta platsen. 
+ * @param {number} lon - longitud till den sökta platsen. 
  * @returns {Promise<Array>} Returnerar en array med fågelobservationer.
  */
 async function getBirds(lat, lon) {

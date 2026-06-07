@@ -1,4 +1,5 @@
 "use strict";
+import L from "leaflet";
 
 let map;
 let marker;
@@ -11,6 +12,10 @@ const errorMap = document.getElementById("error-map");
  * @returns {void}
  */
 function initMap() {
+    //Markörer till kartan
+    L.Icon.Default.imagePath = "/markers/";
+
+
     //Hämtar div-elment
     const mapEl = document.querySelector("#map");
 
