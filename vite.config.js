@@ -10,6 +10,7 @@ export default defineConfig({
             },
             manifest: {
                 name: "BirdWatch",
+                short_name: "BirdWatch",
                 background_color: "#1D8055",
                 description: "En fågelskådningsapp som visar fågelställen och fågelobservationer",
                 display: "standalone",
