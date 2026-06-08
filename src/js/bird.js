@@ -14,6 +14,8 @@ const apiKey = import.meta.env.VITE_EBIRD_API_KEY;
  * @returns {Promise<Array>} Returnerar en array med fågelobservationer.
  */
 async function getBirds(lat, lon) {
+    //Rensar tidigare fel.
+    errorBird.innerHTML = "";
 
     //Hämtar 15 fågelobservationer från de 30 senaste dagarna inom en radie på 20 km från den sökta platsen.
     const url = `https://api.ebird.org/v2/data/obs/geo/recent?sppLocale=sv&lat=${lat}&lng=${lon}&dist=20&maxResults=15`;
